@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "426d178d-c0a9-42cd-baec-a43ab1de8a35",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Workspace\\Github\\DocLayout\\docs\\diagrams\\doclayout-workflow.json",
+  "output": "D:\\Workspace\\Github\\DocLayout\\docs\\diagrams\\doclayout-workflow.html",
+  "specification": {
+    "sha256": "d01826a3d85854302d80bf6123b84aeee692864d95ae3bcaa9d62c0b7e9b21a8",
+    "bytes": 5927
+  },
+  "artifact": {
+    "sha256": "671fb2e380c3d07d2a0438f403e4f1aa00f54f72f62aefe44fc14bfe882fdde4",
+    "bytes": 758688
+  }
+}

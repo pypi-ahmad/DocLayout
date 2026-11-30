@@ -6,7 +6,6 @@ from importlib import import_module
 from typing import Annotated, List
 
 import numpy as np
-import requests
 from pydantic import BaseModel
 
 from doclayout.settings import settings
@@ -114,35 +113,9 @@ def matrix_intersection_area(
 
 
 def download_font():
+    """Verify the bundled font exists (kept under its old name for callers)."""
     if not os.path.exists(settings.FONT_PATH):
-        import tempfile
-        import time
-
-        from doclayout.security import DocumentLimitError, MIB
-
-        os.makedirs(os.path.dirname(settings.FONT_PATH), exist_ok=True)
-        font_dl_path = f"{settings.ARTIFACT_URL}/{settings.FONT_NAME}"
-        temp_path = None
-        deadline = time.monotonic() + 60
-        try:
-            with requests.get(font_dl_path, stream=True, timeout=(5, 10)) as r:
-                r.raise_for_status()
-                with tempfile.NamedTemporaryFile(
-                    dir=os.path.dirname(settings.FONT_PATH), delete=False
-                ) as f:
-                    temp_path = f.name
-                    size = 0
-                    for chunk in r.iter_content(chunk_size=8192):
-                        size += len(chunk)
-                        if size > settings.DOCLAYOUT_MAX_RESOURCE_MIB * MIB:
-                            raise DocumentLimitError("Font exceeds the size limit.")
-                        if time.monotonic() > deadline:
-                            raise TimeoutError("Font download timed out.")
-                        f.write(chunk)
-            os.replace(temp_path, settings.FONT_PATH)
-        finally:
-            if temp_path is not None and os.path.exists(temp_path):
-                os.unlink(temp_path)
+        raise FileNotFoundError(f"Bundled font is missing: {settings.FONT_PATH}")
 
 
 # Modification of unwrap_math from surya.recognition

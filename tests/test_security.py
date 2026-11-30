@@ -452,33 +452,10 @@ def test_partial_multipart_spool_closed_on_limit(monkeypatch):
     assert opened and all(file.closed for file in opened)
 
 
-@pytest.mark.parametrize("fail", [False, True])
-def test_font_download_atomic_and_cleanup(tmp_path, monkeypatch, fail):
-    from contextlib import nullcontext
-    from types import SimpleNamespace
+def test_bundled_font_is_present_and_missing_font_raises(tmp_path, monkeypatch):
     from doclayout import util
 
-    target = tmp_path / "font.ttf"
-    monkeypatch.setattr(settings, "FONT_PATH", str(target))
-
-    def chunks(**kwargs):
-        yield b"ordinary font bytes"
-        assert not target.exists()
-        if fail:
-            raise OSError("ordinary interrupted download")
-
-    def get(url, **kwargs):
-        assert kwargs == {"stream": True, "timeout": (5, 10)}
-        return nullcontext(
-            SimpleNamespace(raise_for_status=lambda: None, iter_content=chunks)
-        )
-
-    monkeypatch.setattr(util.requests, "get", get)
-    if fail:
-        with pytest.raises(OSError):
-            util.download_font()
-        assert list(tmp_path.iterdir()) == []
-    else:
+    util.download_font()  # the repo-bundled font must exist
+    monkeypatch.setattr(settings, "FONT_PATH", str(tmp_path / "absent.ttf"))
+    with pytest.raises(FileNotFoundError):
         util.download_font()
-        assert target.read_bytes() == b"ordinary font bytes"
-        assert list(tmp_path.iterdir()) == [target]

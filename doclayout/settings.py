@@ -12,7 +12,6 @@ class Settings(BaseSettings):
     BASE_DIR: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     OUTPUT_DIR: str = os.path.join(BASE_DIR, "conversion_results")
     FONT_DIR: str = os.path.join(BASE_DIR, "static", "fonts")
-    ARTIFACT_URL: str = "https://models.datalab.to/artifacts"
     FONT_NAME: str = "GoNotoCurrent-Regular.ttf"
     FONT_PATH: str = os.path.join(FONT_DIR, FONT_NAME)
     LOGLEVEL: str = "INFO"

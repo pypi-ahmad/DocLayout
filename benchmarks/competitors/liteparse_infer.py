@@ -7,7 +7,7 @@ worker (``num_workers=1`` so the process pool is the only source of
 parallelism), files sharded across the pool.
 
 ``--no-ocr`` sets ``ocr_enabled=False`` -> pure text-layer extraction, directly
-comparable to upstream Marker fast-no-OCR (no OCR / no VLM, CPU text layer only). With
+comparable to a fast no-OCR baseline (no OCR / no VLM, CPU text layer only). With
 OCR on, scanned pages fall back to Tesseract, which dominates wall time.
 
 Writes ``<out>/<category>/<stem>_pg1_repeat1.md`` for olmOCR-bench scoring and

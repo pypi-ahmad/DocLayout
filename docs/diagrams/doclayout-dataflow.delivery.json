@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bdbb1e23-f884-4376-bebd-2af77ea134ee",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "D:\\Workspace\\Github\\DocLayout\\docs\\diagrams\\doclayout-dataflow.json",
+  "output": "D:\\Workspace\\Github\\DocLayout\\docs\\diagrams\\doclayout-dataflow.html",
+  "specification": {
+    "sha256": "65219edf0eb88e7230da6ba2106f8086e5ba162a6d6eec0f0dc9bcbd29e874bc",
+    "bytes": 6202
+  },
+  "artifact": {
+    "sha256": "41c79abdeb62145eb0c7f6c3219388391b33fdfd3ca720acbb12155be621b0bb",
+    "bytes": 766378
+  }
+}
