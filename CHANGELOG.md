@@ -3,7 +3,16 @@
 This changelog records published releases and unreleased checkout changes.
 GitHub hosts release assets; PyPI publication is deferred.
 
-## Unreleased
+## 3.2.0 (2026-12-29)
+
+### Compatibility
+
+- The default page model is now `gpt-6.1-sol`. Set `page_model` and
+  `refinement_model` explicitly to keep `gpt-6-luna`. Field extraction stays on
+  `gpt-6-sol`.
+- DocLayout no longer downloads its font at run time. The wheel and the source
+  tree both include `GoNotoCurrent-Regular.ttf` and its OFL license, so Word,
+  PowerPoint, Excel, EPUB, and HTML conversion work offline.
 
 ### Changes
 
@@ -20,6 +29,12 @@ GitHub hosts release assets; PyPI publication is deferred.
   `gpt-6.1-sol`. The workbench has no model dropdown. Field extraction stays
   `gpt-6-sol`. Layout fallback status text is
   `Page model fallback · V3 unavailable`.
+
+### Fixed
+
+- Show the page-model fallback status in the workbench as a warning again. The
+  status wording changed, but the check still looked for the old text, so the
+  message appeared as a plain caption.
 
 ### Documentation
 

@@ -45,10 +45,10 @@ for the complete workflow, including optional classification.
 ## Installation
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/). Git is also
-needed for GitHub-source installs. DocLayout v3.1.0 requires Python `>=3.11,<4`;
+needed for GitHub-source installs. DocLayout v3.2.0 requires Python `>=3.11,<4`;
 Windows checks use Python 3.14. PyPI publication is deferred. The Git commands
-below install the current `main` branch. The release wheel installs `v3.1.0`;
-see its [release notes](CHANGELOG.md#310-2026-09-27).
+below install the current `main` branch. The release wheel installs `v3.2.0`;
+see its [release notes](CHANGELOG.md#320-2026-12-29).
 Dependencies still need a reachable package index or a populated local cache.
 Before running conversion, [configure API access](#configure-api-access).
 
@@ -105,16 +105,16 @@ uv pip install "doclayout[gui] @ git+https://github.com/pypi-ahmad/DocLayout.git
 python -m pip install "doclayout[gui] @ git+https://github.com/pypi-ahmad/DocLayout.git@main"
 ```
 
-The `v3.1.0` release wheel avoids the Git requirement. Either installer can use
+The `v3.2.0` release wheel avoids the Git requirement. Either installer can use
 this URL:
 
 ```powershell
-uv pip install "https://github.com/pypi-ahmad/DocLayout/releases/download/v3.1.0/doclayout-3.1.0-py3-none-any.whl"
+uv pip install "https://github.com/pypi-ahmad/DocLayout/releases/download/v3.2.0/doclayout-3.2.0-py3-none-any.whl"
 ```
 
 The wheel command above installs the base CLI. To add extras to a downloaded
 wheel, use its local path, for example
-`uv pip install ".\doclayout-3.1.0-py3-none-any.whl[gui]"`.
+`uv pip install ".\doclayout-3.2.0-py3-none-any.whl[gui]"`.
 
 | Installation | Includes |
 | --- | --- |

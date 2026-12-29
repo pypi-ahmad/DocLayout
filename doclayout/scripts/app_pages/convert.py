@@ -35,7 +35,7 @@ layout_status = st.empty()
 
 def show_layout_status(status):
     """Display safe readiness on the Streamlit thread, without loading weights."""
-    if status.startswith("Sol fallback"):
+    if status.startswith("Page model fallback"):
         layout_status.warning(status)
     else:
         layout_status.caption(status)
